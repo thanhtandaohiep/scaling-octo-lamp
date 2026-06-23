@@ -1,0 +1,730 @@
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--sg:#2D5016;--sgl:#4A7C2A;--sg2:#6EA340;--sgp:#EAF3DE;--sgm:#C5E09A;
+--wm:#8B5E3C;--wmp:#FBF0E6;
+--cr:#CF4520;--crp:#FAEAE4;
+--am:#A8690D;--amp:#FBF0D9;
+--tl:#0C6B53;--tlp:#DDF4EC;
+--ink:#1C1C1E;--ink2:#3A3A3C;--ink3:#636366;--ink4:#AEAEB2;
+--bd:rgba(0,0,0,0.08);--bd2:rgba(0,0,0,0.14);
+--cr8:#F8F5EF;
+}
+@media(prefers-color-scheme:dark){:root{
+--sg:#6EA340;--sgl:#8DC55A;--sg2:#A5D870;--sgp:rgba(110,163,64,0.15);--sgm:rgba(110,163,64,0.3);
+--wm:#C8936A;--wmp:rgba(139,94,60,0.15);
+--cr:#E86040;--crp:rgba(207,69,32,0.15);
+--am:#E8A030;--amp:rgba(168,105,13,0.15);
+--tl:#2DB88E;--tlp:rgba(12,107,83,0.15);
+--ink:#F5F5F7;--ink2:#D1D1D6;--ink3:#8E8E93;--ink4:#48484A;
+--bd:rgba(255,255,255,0.1);--bd2:rgba(255,255,255,0.18);
+--cr8:transparent;
+}}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);font-size:14px;line-height:1.5;background:var(--color-background-tertiary,transparent)}
+.nb{max-width:680px;margin:0 auto;padding-bottom:3rem}
+.nb-header{background:linear-gradient(145deg,#1e3a0a 0%,#2D5016 55%,#3d6b1e 100%);padding:1.75rem 1.5rem 1.5rem;text-align:center;border-radius:var(--border-radius-lg,12px);margin-bottom:0}
+.nb-logo{width:44px;height:44px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);border-radius:12px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:.6rem}
+.nb-logo i{color:#fff;font-size:22px}
+.nb-title{font-size:20px;font-weight:500;color:#fff;letter-spacing:.3px;margin-bottom:3px}
+.nb-sub{font-size:10px;color:rgba(255,255,255,0.45);letter-spacing:1px;text-transform:uppercase}
+.hdr-acts{display:flex;gap:5px;justify-content:center;margin-top:1rem}
+.hdr-btn{font-size:11px;font-weight:500;padding:4px 12px;border-radius:20px;border:1px solid rgba(255,255,255,0.22);background:rgba(255,255,255,0.1);cursor:pointer;color:rgba(255,255,255,0.8);font-family:inherit;transition:all .2s;display:inline-flex;align-items:center;gap:4px}
+.hdr-btn:hover{background:rgba(255,255,255,0.2);color:#fff}
+.hdr-btn i{font-size:12px}
+.save-bdg{display:inline-flex;align-items:center;gap:4px;font-size:10px;color:rgba(255,255,255,0.45);margin-top:.5rem;opacity:0;transition:opacity .3s;min-height:16px}
+.save-bdg.show{opacity:1}
+.save-bdg i{font-size:11px;color:#6EA340}
+.tabs-wrap{background:var(--color-background-primary,#fff);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:20;box-shadow:0 2px 6px rgba(0,0,0,0.05);padding:0 .5rem}
+.tabs{display:flex}
+.tab{flex:1;padding:.65rem .3rem .55rem;text-align:center;font-size:11px;font-weight:400;cursor:pointer;color:var(--ink3);border:none;background:none;font-family:inherit;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tab i{font-size:15px}
+.tab.active{color:var(--sgl);border-bottom-color:var(--sgl);font-weight:600}
+.tab:hover:not(.active){color:var(--ink2)}
+.page{display:none;padding:1rem .875rem 0;animation:pgIn .22s ease}
+.page.active{display:block}
+@keyframes pgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.sec-label{display:flex;align-items:center;gap:7px;font-size:10px;font-weight:700;color:var(--ink3);letter-spacing:1.6px;text-transform:uppercase;margin:1.1rem 0 .5rem}
+.sec-label::before{content:'';display:block;width:3px;height:13px;background:var(--sg2);border-radius:2px;flex-shrink:0}
+.card{background:var(--color-background-primary,#fff);border:1px solid var(--bd);border-radius:12px;padding:1rem 1.125rem;margin-bottom:.75rem}
+.card-title{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:.75rem;display:flex;align-items:center;gap:6px}
+.card-title i{color:var(--sgl);font-size:16px;flex-shrink:0}
+.date-banner{background:var(--color-background-primary,#fff);border:1px solid var(--bd);border-radius:12px;padding:.75rem 1.125rem;margin-bottom:.75rem;display:grid;grid-template-columns:1fr 1fr 1fr}
+.date-cell{padding:0 .75rem;border-right:1px solid var(--bd)}
+.date-cell:first-child{padding-left:0}
+.date-cell:last-child{border-right:none}
+.date-cell label{font-size:9px;color:var(--ink4);display:block;letter-spacing:1px;text-transform:uppercase;margin-bottom:3px;font-weight:600}
+.date-cell input{width:100%;border:none;outline:none;font-size:13px;font-weight:500;color:var(--ink);background:transparent;font-family:inherit}
+.grateful-area{background:var(--sgp);border:1px solid rgba(74,124,42,0.2);border-radius:12px;padding:.875rem 1.125rem;margin-bottom:.75rem}
+.grateful-title{font-size:11px;color:var(--sg);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:.625rem;display:flex;align-items:center;gap:5px}
+.grateful-item{display:flex;align-items:center;gap:8px;padding:.3rem 0;border-bottom:1px solid rgba(74,124,42,0.1)}
+.grateful-item:last-child{border-bottom:none;padding-bottom:0}
+.grateful-num{width:18px;height:18px;background:rgba(74,124,42,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:var(--sg);flex-shrink:0}
+.li{flex:1;border:none;outline:none;background:transparent;font-size:13px;color:var(--ink);font-family:inherit;padding:2px 0;width:100%}
+.li::placeholder{color:var(--ink4)}
+.quote-box{background:var(--wmp);border-left:3px solid var(--wm);border-radius:0 8px 8px 0;padding:.75rem 1rem;margin-bottom:.75rem;font-style:italic;font-size:13px;color:var(--wm);line-height:1.7;cursor:text;outline:none;transition:background .2s}
+.eis-header{display:grid;grid-template-columns:68px 1fr 1fr;gap:5px;margin-bottom:5px}
+.eis-axis{display:flex;align-items:center;justify-content:center;gap:3px;padding:4px 5px;border-radius:6px;font-weight:600;font-size:10px}
+.eis-axis.urgent{background:var(--crp);color:var(--cr)}
+.eis-axis.calm{background:rgba(0,0,0,0.05);color:var(--ink3)}
+.eis-row{display:grid;grid-template-columns:68px 1fr 1fr;gap:5px;margin-bottom:5px}
+.eis-imp{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:9px;font-weight:600;text-align:center;padding:5px 3px;border-radius:6px}
+.eis-imp.yes{background:var(--sgp);color:var(--sg)}
+.eis-imp.no{background:rgba(0,0,0,0.04);color:var(--ink3)}
+.pz{border-radius:8px;padding:.625rem;min-height:90px}
+.pz1{background:var(--crp);border:1px solid rgba(207,69,32,0.15)}
+.pz2{background:var(--sgp);border:1px solid rgba(74,124,42,0.18)}
+.pz3{background:var(--amp);border:1px solid rgba(168,105,13,0.15)}
+.pz4{background:rgba(0,0,0,0.03);border:1px solid var(--bd)}
+.pz-badge{display:inline-flex;align-items:center;gap:3px;font-size:9px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:2px 6px;border-radius:20px;margin-bottom:2px}
+.pz1 .pz-badge{background:rgba(207,69,32,0.1);color:var(--cr)}
+.pz2 .pz-badge{background:rgba(74,124,42,0.1);color:var(--sg)}
+.pz3 .pz-badge{background:rgba(168,105,13,0.1);color:var(--am)}
+.pz4 .pz-badge{background:rgba(0,0,0,0.05);color:var(--ink3)}
+.pz-action{font-size:10px;color:var(--ink4);margin-bottom:.4rem;font-weight:500}
+.task-item{display:flex;align-items:flex-start;gap:5px;margin-bottom:4px}
+.task-cb{width:14px;height:14px;border:1.5px solid currentColor;border-radius:3px;flex-shrink:0;margin-top:1px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;background:transparent}
+.pz1 .task-cb{color:var(--cr)}.pz2 .task-cb{color:var(--sg)}.pz3 .task-cb{color:var(--am)}.pz4 .task-cb{color:var(--ink3)}
+.task-cb.ck{background:currentColor}
+.task-cb.ck i{color:#fff;font-size:8px}
+.task-text{font-size:12px;color:var(--ink);flex:1;border:none;outline:none;background:transparent;font-family:inherit;resize:none;line-height:1.4;padding:0}
+.task-text.done{text-decoration:line-through;color:var(--ink4)}
+.task-del{width:14px;height:14px;border:none;background:none;cursor:pointer;color:var(--ink4);font-size:10px;opacity:0;transition:opacity .15s;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;padding:0}
+.task-item:hover .task-del{opacity:1}
+.add-task-btn{display:flex;align-items:center;gap:3px;font-size:11px;color:var(--ink3);cursor:pointer;padding:4px 0;border:none;background:none;font-family:inherit;margin-top:4px;transition:color .15s}
+.add-task-btn:hover{color:var(--sgl)}
+.pomo-grid{display:flex;flex-wrap:wrap;gap:6px;padding:.75rem;background:rgba(0,0,0,0.03);border-radius:8px;margin-bottom:.625rem}
+.pomo-dot{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--bd2);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:11px;color:var(--ink4);transition:all .18s;font-weight:600;user-select:none}
+.pomo-dot:hover{transform:scale(1.1)}
+.pomo-dot.done{background:var(--sg);border-color:var(--sg);color:#fff}
+.pomo-dot.rest{background:var(--amp);border-color:var(--am);color:var(--am)}
+.pomo-legend{display:flex;gap:12px;font-size:11px;color:var(--ink3);align-items:center;margin-bottom:.5rem}
+.pomo-legend span{display:flex;align-items:center;gap:4px}
+.leg-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.leg-dot.d{background:var(--sg)}.leg-dot.r{background:var(--am)}.leg-dot.e{border:1.5px solid var(--ink4)}
+.pomo-footer{display:flex;align-items:center;gap:.625rem}
+.pomo-stat{font-size:12px;color:var(--ink3);flex:1}
+.pomo-stat strong{color:var(--sgl);font-weight:600}
+.energy-row{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.ebtn{padding:.5rem .2rem;border-radius:8px;border:1px solid var(--bd);background:rgba(0,0,0,0.03);font-size:11px;font-weight:500;cursor:pointer;text-align:center;line-height:1.3;transition:all .18s;font-family:inherit;user-select:none;color:var(--ink3)}
+.ebtn .ee{font-size:18px;display:block;margin-bottom:2px}
+.ebtn:hover{transform:translateY(-1px)}
+.ebtn.sel{font-weight:600;transform:translateY(-1px)}
+.ebtn:nth-child(1).sel{background:var(--crp);border-color:var(--cr);color:var(--cr)}
+.ebtn:nth-child(2).sel{background:var(--amp);border-color:var(--am);color:var(--am)}
+.ebtn:nth-child(3).sel{background:var(--sgp);border-color:var(--sgl);color:var(--sg)}
+.ebtn:nth-child(4).sel{background:var(--tlp);border-color:var(--tl);color:var(--tl)}
+.sc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.sc-item{border-radius:8px;padding:.5rem .625rem;background:rgba(0,0,0,0.03);border:1px solid var(--bd);cursor:pointer;transition:all .18s;user-select:none;text-align:center}
+.sc-item.done{background:var(--tlp);border-color:var(--tl)}
+.sc-icon{font-size:20px;color:var(--ink4);margin-bottom:3px;display:block;transition:color .18s}
+.sc-item.done .sc-icon{color:var(--tl)}
+.sc-name{font-size:11px;color:var(--ink3);font-weight:500;transition:color .18s}
+.sc-item.done .sc-name{color:var(--tl)}
+.ta{width:100%;border:1px solid var(--bd);border-radius:8px;padding:.625rem .875rem;font-size:13px;color:var(--ink);font-family:inherit;resize:vertical;min-height:70px;outline:none;line-height:1.6;background:var(--color-background-primary,#fff);transition:border-color .2s}
+.ta::placeholder{color:var(--ink4)}
+.ta:focus{border-color:var(--sg2)}
+.week-grid{display:grid;gap:6px}
+.wd{background:var(--color-background-primary,#fff);border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+.wd-hdr{display:flex;justify-content:space-between;align-items:center;padding:.5rem .875rem;background:var(--sgp);border-bottom:1px solid rgba(74,124,42,0.12)}
+.wd-name{font-size:13px;font-weight:700;color:var(--sg)}
+.wd-date{font-size:11px;color:var(--sgl);cursor:text;outline:none;min-width:38px;text-align:right;font-weight:500}
+.wd-body{padding:.625rem .875rem}
+.wd-focus{font-size:12px;border:none;border-bottom:1px solid var(--bd);outline:none;width:100%;background:transparent;font-family:inherit;color:var(--ink2);padding:2px 0;margin-bottom:.5rem;font-style:italic}
+.wd-focus::placeholder{color:var(--ink4);font-style:italic}
+.mini-cb{width:12px;height:12px;border:1.5px solid var(--bd2);border-radius:3px;flex-shrink:0;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center}
+.mini-cb.ck{background:var(--sg);border-color:var(--sg)}
+.mini-cb.ck::after{content:'✓';color:#fff;font-size:7px;font-weight:800}
+.habit-hdr-row{display:flex;justify-content:flex-end;gap:3px;padding:0 0 3px;padding-right:.625rem}
+.habit-hdr-row span{width:20px;text-align:center;font-size:9px;font-weight:700;color:var(--ink4)}
+.habit-row{display:flex;align-items:center;gap:7px;padding:.4rem .625rem;background:rgba(0,0,0,0.03);border-radius:8px;margin-bottom:4px;border:1px solid transparent}
+.habit-row:hover{border-color:var(--bd)}
+.habit-name{font-size:12px;flex:1;color:var(--ink2);font-weight:500}
+.habit-dots{display:flex;gap:3px}
+.habit-day{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--bd2);cursor:pointer;transition:all .15s;font-size:8px;display:flex;align-items:center;justify-content:center;color:var(--ink4);user-select:none}
+.habit-day:hover{transform:scale(1.15);border-color:var(--sg2)}
+.habit-day.done{background:var(--sg);border-color:var(--sg);color:#fff}
+.habit-del{border:none;background:none;cursor:pointer;color:var(--ink4);font-size:12px;opacity:0;transition:opacity .15s;padding:2px;border-radius:4px}
+.habit-row:hover .habit-del{opacity:1}
+.habit-del:hover{color:var(--cr)}
+.habit-add{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:500;color:var(--sgl);cursor:pointer;padding:.4rem .625rem;border:1.5px dashed rgba(74,124,42,0.28);border-radius:8px;background:none;width:100%;text-align:left;font-family:inherit;transition:all .18s;margin-top:5px}
+.habit-add:hover{background:var(--sgp);border-color:var(--sgl);color:var(--sg)}
+.goal-item{background:var(--color-background-primary,#fff);border:1px solid var(--bd);border-radius:12px;padding:.875rem 1.125rem;box-shadow:none;margin-bottom:.625rem}
+.goal-hdr{display:flex;align-items:flex-start;gap:8px;margin-bottom:.5rem}
+.goal-num{width:26px;height:26px;background:var(--sgp);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--sg);flex-shrink:0}
+.goal-label{font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:var(--sgl);font-weight:700;margin-bottom:3px}
+.goal-input{font-size:13px;font-weight:500;border:none;outline:none;width:100%;font-family:inherit;color:var(--ink);background:transparent}
+.goal-input::placeholder{color:var(--ink4);font-weight:400}
+.prog-bar{height:5px;background:var(--bd);border-radius:3px;overflow:hidden;cursor:pointer;margin-top:.4rem}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--sg2),var(--sg));border-radius:3px;transition:width .35s ease}
+.prog-row{display:flex;justify-content:space-between;margin-top:3px}
+.prog-pct{font-size:11px;color:var(--sgl);font-weight:600}
+.prog-hint{font-size:10px;color:var(--ink4)}
+.month-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal-h{text-align:center;font-size:9px;font-weight:700;color:var(--ink4);padding:4px 2px;letter-spacing:.4px}
+.cal-d{text-align:center;padding:5px 2px;font-size:11px;font-weight:500;cursor:pointer;border-radius:7px;position:relative;transition:all .13s;min-height:28px;display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--ink2);user-select:none}
+.cal-d:hover{background:var(--sgp);color:var(--sg)}
+.cal-d.has-note::after{content:'';width:3px;height:3px;background:var(--sg);border-radius:50%;position:absolute;bottom:2px;left:50%;transform:translateX(-50%)}
+.cal-d.today{background:var(--sg);color:#fff;font-weight:700}
+.cal-d.sel{background:var(--sgp);color:var(--sg);font-weight:600}
+.cal-d.faded{color:var(--ink4)}
+.cal-note-area{display:none;margin-top:.75rem;padding-top:.75rem;border-top:1px solid var(--bd)}
+.cal-note-label{font-size:12px;color:var(--sg);font-weight:600;margin-bottom:.35rem}
+.sc-table{width:100%;border-collapse:separate;border-spacing:3px}
+.sc-table th{font-size:10px;font-weight:700;color:var(--ink4);text-align:center;padding:3px 2px}
+.sc-table td{text-align:center;vertical-align:middle}
+.sc-row-label{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--ink2);font-weight:500;padding:3px 0;white-space:nowrap}
+.sc-row-label i{font-size:14px;color:var(--sgl)}
+.msc-dot{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--bd2);cursor:pointer;transition:all .13s;display:flex;align-items:center;justify-content:center;margin:0 auto;user-select:none}
+.msc-dot.done{background:var(--tl);border-color:var(--tl)}
+.review-card{background:var(--color-background-primary,#fff);border:1px solid var(--bd);border-radius:12px;padding:.75rem 1rem;margin-bottom:.625rem}
+.review-card.accent{background:var(--sgp);border-color:rgba(74,124,42,0.18)}
+.review-q{font-size:12px;color:var(--sgl);font-weight:600;margin-bottom:.4rem}
+.review-a{width:100%;border:none;border-bottom:1.5px solid var(--bd);outline:none;background:transparent;font-size:13px;font-family:inherit;color:var(--ink);padding:2px 0;resize:none;min-height:40px;transition:border-color .2s;line-height:1.55}
+.review-a:focus{border-bottom-color:var(--sgl)}
+.review-a::placeholder{color:var(--ink4)}
+.rating-block{text-align:center;padding:1rem .875rem;background:var(--color-background-primary,#fff);border:1px solid var(--bd);border-radius:12px;margin-bottom:.75rem}
+.rating-label{font-size:13px;font-weight:600;color:var(--sgl);margin-bottom:.5rem}
+.stars{display:flex;gap:5px;justify-content:center}
+.star{font-size:26px;cursor:pointer;color:var(--bd2);transition:all .13s;line-height:1}
+.star:hover{transform:scale(1.18)}
+.star.lit{color:var(--am)}
+.rating-text{font-size:12px;color:var(--ink3);margin-top:.35rem}
+.pomo-chart-wrap{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;align-items:end;height:78px}
+.pomo-chart-inp{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:3px}
+.btn{font-size:12px;font-weight:500;padding:.35rem .75rem;border-radius:8px;border:1px solid var(--bd2);background:var(--color-background-primary,#fff);cursor:pointer;color:var(--ink2);font-family:inherit;transition:all .18s;display:inline-flex;align-items:center;gap:4px}
+.btn:hover{background:var(--sgp);color:var(--sg);border-color:var(--sgl)}
+.toast-wrap{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(60px);background:var(--ink);color:#fff;padding:8px 16px;border-radius:20px;font-size:12px;font-weight:500;z-index:100;pointer-events:none;opacity:0;transition:all .25s;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.toast-wrap.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast-wrap i{font-size:14px;color:#6EA340}
+.footer{text-align:center;font-size:11px;color:var(--ink4);padding:1rem 0 0;display:flex;align-items:center;justify-content:center;gap:5px}
+.footer i{font-size:12px;color:var(--sg2)}
+@media(max-width:480px){.sc-grid{grid-template-columns:repeat(2,1fr)}.energy-row{grid-template-columns:repeat(2,1fr)}.eis-header,.eis-row{grid-template-columns:54px 1fr 1fr}}
+</style>
+
+<div class="nb">
+<div class="nb-header">
+  <div class="nb-logo"><i class="ti ti-notebook"></i></div>
+  <div class="nb-title">Sổ Tay Quản Trị Bản Thân</div>
+  <div class="nb-sub">Eisenhower · Pomodoro · Habit Tracker</div>
+  <div class="hdr-acts">
+    <button class="hdr-btn" onclick="exportData()"><i class="ti ti-download"></i> Xuất</button>
+    <button class="hdr-btn" onclick="document.getElementById('imp-file').click()"><i class="ti ti-upload"></i> Nhập</button>
+    <button class="hdr-btn" onclick="if(confirm('Xóa toàn bộ dữ liệu? Hãy xuất backup trước.'))clearAll()"><i class="ti ti-trash"></i> Xóa</button>
+    <input type="file" id="imp-file" accept=".json" style="display:none" onchange="importData(event)">
+  </div>
+  <div class="save-bdg" id="save-bdg"><i class="ti ti-check"></i> Đã lưu</div>
+</div>
+
+<div class="tabs-wrap">
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('daily')"><i class="ti ti-sun"></i>Hôm nay</button>
+    <button class="tab" onclick="switchTab('weekly')"><i class="ti ti-calendar-week"></i>Tuần này</button>
+    <button class="tab" onclick="switchTab('monthly')"><i class="ti ti-calendar-month"></i>Tháng này</button>
+    <button class="tab" onclick="switchTab('review')"><i class="ti ti-chart-line"></i>Tổng kết</button>
+  </div>
+</div>
+
+<!-- DAILY -->
+<div class="page active" id="pg-daily">
+  <div class="date-banner" style="margin-top:.2rem">
+    <div class="date-cell"><label>Ngày</label><input id="d-date" placeholder="22/06/2026" oninput="saveF()"></div>
+    <div class="date-cell"><label>Thứ</label><input id="d-day" placeholder="Chủ Nhật" oninput="saveF()"></div>
+    <div class="date-cell"><label>Tuần số</label><input id="d-week" placeholder="W25" oninput="saveF()"></div>
+  </div>
+  <div class="grateful-area">
+    <div class="grateful-title"><i class="ti ti-heart" aria-hidden="true"></i> 3 Điều tôi biết ơn hôm nay</div>
+    <div class="grateful-item"><span class="grateful-num">1</span><input class="li" id="gr0" placeholder="Tôi biết ơn vì…" oninput="saveF()"></div>
+    <div class="grateful-item"><span class="grateful-num">2</span><input class="li" id="gr1" placeholder="Tôi biết ơn vì…" oninput="saveF()"></div>
+    <div class="grateful-item"><span class="grateful-num">3</span><input class="li" id="gr2" placeholder="Tôi biết ơn vì…" oninput="saveF()"></div>
+  </div>
+  <div class="quote-box" id="daily-quote" contenteditable="true" oninput="saveF()">"Điều duy nhất cản trở ước mơ của bạn là sự nghi ngờ chính mình." — Nhấn để chỉnh sửa</div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-layout-grid" aria-hidden="true"></i>Ma trận Eisenhower</div>
+    <div class="eis-header">
+      <div></div>
+      <div class="eis-axis urgent"><i class="ti ti-flame" aria-hidden="true"></i> Khẩn cấp</div>
+      <div class="eis-axis calm"><i class="ti ti-hourglass" aria-hidden="true"></i> Không khẩn</div>
+    </div>
+    <div class="eis-row">
+      <div class="eis-imp yes"><i class="ti ti-star" style="font-size:13px" aria-hidden="true"></i><span>Quan<br>trọng</span></div>
+      <div class="pz pz1"><div class="pz-badge">① LÀM NGAY</div><div class="pz-action">Quan trọng + Khẩn</div><div id="q1"></div><button class="add-task-btn" onclick="addTask('q1')"><i class="ti ti-plus" aria-hidden="true"></i> Thêm việc</button></div>
+      <div class="pz pz2"><div class="pz-badge">② KẾ HOẠCH</div><div class="pz-action">Quan trọng, không khẩn</div><div id="q2"></div><button class="add-task-btn" onclick="addTask('q2')"><i class="ti ti-plus" aria-hidden="true"></i> Thêm việc</button></div>
+    </div>
+    <div class="eis-row">
+      <div class="eis-imp no"><span>Không<br>q.trọng</span></div>
+      <div class="pz pz3"><div class="pz-badge">③ UỶ QUYỀN</div><div class="pz-action">Khẩn, không q.trọng</div><div id="q3"></div><button class="add-task-btn" onclick="addTask('q3')"><i class="ti ti-plus" aria-hidden="true"></i> Thêm việc</button></div>
+      <div class="pz pz4"><div class="pz-badge">④ LOẠI BỎ</div><div class="pz-action">Không khẩn, không q.trọng</div><div id="q4"></div><button class="add-task-btn" onclick="addTask('q4')"><i class="ti ti-plus" aria-hidden="true"></i> Thêm việc</button></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-clock" aria-hidden="true"></i>Pomodoro Tracker</div>
+    <div class="pomo-grid" id="pomo-dots"></div>
+    <div class="pomo-legend"><span><div class="leg-dot d"></div>Đã làm</span><span><div class="leg-dot r"></div>Nghỉ</span><span><div class="leg-dot e"></div>Chưa</span></div>
+    <div class="pomo-footer"><button class="btn" onclick="resetPomos()"><i class="ti ti-refresh" aria-hidden="true"></i> Đặt lại</button><div class="pomo-stat" id="pomo-stat"><strong>0</strong>/10 phiên · <strong>0</strong> phút</div></div>
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-battery-charging" aria-hidden="true"></i>Mức năng lượng hôm nay</div>
+    <div class="energy-row" id="energy-btns">
+      <button class="ebtn" onclick="setEnergy(0)"><span class="ee">😴</span>Thấp</button>
+      <button class="ebtn" onclick="setEnergy(1)"><span class="ee">😐</span>Bình thường</button>
+      <button class="ebtn" onclick="setEnergy(2)"><span class="ee">😊</span>Tốt</button>
+      <button class="ebtn" onclick="setEnergy(3)"><span class="ee">🔥</span>Cao</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-leaf" aria-hidden="true"></i>Self-care hôm nay</div>
+    <div class="sc-grid" id="sc-grid"></div>
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-pencil" aria-hidden="true"></i>Ghi chú tự do</div>
+    <textarea class="ta" id="daily-note" placeholder="Suy nghĩ, ý tưởng, cảm xúc hôm nay…" rows="3" oninput="saveF()"></textarea>
+  </div>
+  <div class="card" style="background:var(--sgp);border-color:rgba(74,124,42,0.18)">
+    <div class="card-title" style="color:var(--sg)"><i class="ti ti-check" aria-hidden="true"></i>Câu tổng kết cuối ngày</div>
+    <textarea class="ta" id="daily-sum" placeholder="Hôm nay tôi đã… (một câu tóm tắt ngắn gọn)" rows="2" style="background:transparent" oninput="saveF()"></textarea>
+  </div>
+</div>
+
+<!-- WEEKLY -->
+<div class="page" id="pg-weekly">
+  <div class="date-banner" style="margin-top:.2rem;grid-template-columns:1fr 1fr">
+    <div class="date-cell" style="padding-left:0"><label>Từ ngày</label><input id="wk-from" placeholder="16/06/2026" oninput="saveF()"></div>
+    <div class="date-cell" style="border-right:none"><label>Đến ngày</label><input id="wk-to" placeholder="22/06/2026" oninput="saveF()"></div>
+  </div>
+  <div class="card" style="background:var(--sgp);border-color:rgba(74,124,42,0.18)">
+    <div class="card-title" style="color:var(--sg)"><i class="ti ti-target" aria-hidden="true"></i>Chủ đề tuần này</div>
+    <input class="li" id="wk-goal" placeholder="Tuần này tôi muốn tập trung vào…" style="font-size:14px;font-weight:500" oninput="saveF()">
+  </div>
+  <div class="sec-label">Kế hoạch từng ngày</div>
+  <div class="week-grid" id="wk-days"></div>
+  <div class="card" style="margin-top:.75rem">
+    <div class="card-title"><i class="ti ti-repeat" aria-hidden="true"></i>Theo dõi thói quen</div>
+    <div class="habit-hdr-row" id="habit-days-hdr"></div>
+    <div id="habit-grid"></div>
+    <button class="habit-add" onclick="addHabit()"><i class="ti ti-plus" aria-hidden="true"></i> Thêm thói quen mới</button>
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-chart-bar" aria-hidden="true"></i>Thống kê Pomodoro tuần</div>
+    <div class="pomo-chart-wrap" id="wk-pomo-chart"></div>
+    <div class="pomo-chart-inp" id="wk-pomo-inp"></div>
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-star" aria-hidden="true"></i>Điểm nổi bật tuần này</div>
+    <textarea class="ta" id="wk-highlight" placeholder="Thành tựu, khoảnh khắc đáng nhớ, bài học…" rows="3" oninput="saveF()"></textarea>
+  </div>
+</div>
+
+<!-- MONTHLY -->
+<div class="page" id="pg-monthly">
+  <div class="date-banner" style="margin-top:.2rem;grid-template-columns:1fr 1fr">
+    <div class="date-cell" style="padding-left:0"><label>Tháng</label><input id="m-month" placeholder="Tháng 6" oninput="saveF()"></div>
+    <div class="date-cell" style="border-right:none"><label>Năm</label><input id="m-year" placeholder="2026" oninput="saveF()"></div>
+  </div>
+  <div class="sec-label">3 Mục tiêu quan trọng nhất tháng này</div>
+  <div id="month-goals"></div>
+  <div class="sec-label">Lịch tháng</div>
+  <div class="card">
+    <div class="month-cal" id="month-cal"></div>
+    <div class="cal-note-area" id="cal-note-area">
+      <div class="cal-note-label" id="cal-note-label">Ghi chú ngày</div>
+      <textarea class="ta" id="cal-note-inp" placeholder="Ghi chú cho ngày này…" rows="2" style="font-size:12px"></textarea>
+    </div>
+  </div>
+  <div class="sec-label">Self-care tracker tháng này</div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-heart" aria-hidden="true"></i>Đánh dấu hoàn thành mỗi tuần</div>
+    <div id="msc"></div>
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-bulb" aria-hidden="true"></i>Điều tôi muốn học / thử tháng này</div>
+    <textarea class="ta" id="m-learn" placeholder="Kỹ năng mới, sách đọc, điều muốn thử…" rows="3" oninput="saveF()"></textarea>
+  </div>
+</div>
+
+<!-- REVIEW -->
+<div class="page" id="pg-review">
+  <div class="rating-block">
+    <div class="rating-label">Đánh giá tổng thể kỳ này</div>
+    <div class="stars" id="rating-stars"></div>
+    <div class="rating-text" id="rating-text">Nhấn sao để đánh giá</div>
+  </div>
+  <div class="review-card"><div class="review-q">🏆 Thành tựu lớn nhất kỳ này là gì?</div><textarea class="review-a" id="rv0" placeholder="Tôi tự hào nhất về…" rows="2" oninput="saveF()"></textarea></div>
+  <div class="review-card"><div class="review-q">🧩 Điều gì chưa hoàn thành và tại sao?</div><textarea class="review-a" id="rv1" placeholder="Những việc còn dang dở là… vì…" rows="2" oninput="saveF()"></textarea></div>
+  <div class="review-card"><div class="review-q">💡 Bài học rút ra là gì?</div><textarea class="review-a" id="rv2" placeholder="Tôi học được rằng…" rows="2" oninput="saveF()"></textarea></div>
+  <div class="review-card"><div class="review-q">⚖️ Cân bằng công việc &amp; cuộc sống?</div><textarea class="review-a" id="rv3" placeholder="Tuần này tôi cảm thấy…" rows="2" oninput="saveF()"></textarea></div>
+  <div class="review-card"><div class="review-q">🌱 Kỳ tới tôi sẽ cải thiện điều gì?</div><textarea class="review-a" id="rv4" placeholder="Tôi sẽ thay đổi / thử…" rows="2" oninput="saveF()"></textarea></div>
+  <div class="review-card accent"><div class="review-q" style="color:var(--sg)">✍️ Câu khẳng định cho kỳ tới</div><textarea class="review-a" id="rv5" placeholder="Kỳ tới tôi sẽ…" rows="2" style="background:transparent" oninput="saveF()"></textarea></div>
+</div>
+
+<div class="footer"><i class="ti ti-device-floppy" aria-hidden="true"></i> Dữ liệu tự động lưu trên trình duyệt</div>
+</div>
+
+<div class="toast-wrap" id="toast"><i class="ti ti-check" aria-hidden="true"></i><span id="toast-txt">Đã lưu</span></div>
+
+<script>
+const SK='sotay_v3';
+let stmr=null;
+const SC_ITEMS=[
+  {icon:'ti-droplet',name:'Uống đủ nước'},{icon:'ti-run',name:'Vận động'},
+  {icon:'ti-zzz',name:'Ngủ đủ giấc'},{icon:'ti-book',name:'Đọc sách'},
+  {icon:'ti-mood-smile',name:'Thiền / nghỉ'},{icon:'ti-users',name:'Gặp người thân'},
+];
+const HABITS_DEF=['Dậy sớm trước 6h','Đọc sách 20 phút','Tập thể dục','Không dùng MXH trước 9h'];
+const WDAYS=['Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7','CN'];
+const WSHORT=['T2','T3','T4','T5','T6','T7','CN'];
+
+let pomoState=Array(10).fill(0);
+let selEnergy=-1;
+let scState=Array(6).fill(false);
+let habitData=HABITS_DEF.map(h=>({name:h,days:Array(7).fill(0)}));
+let weekPomos=Array(7).fill(0);
+let goals=[{text:'',progress:30},{text:'',progress:55},{text:'',progress:10}];
+let calNotes={};
+let selCalDay=null;
+let rating=0;
+let activeTab='daily';
+
+function getState(){try{const r=localStorage.getItem(SK);return r?JSON.parse(r):null;}catch(e){return null;}}
+
+function saveState(){
+  clearTimeout(stmr);
+  stmr=setTimeout(()=>{
+    const data={version:3,savedAt:new Date().toISOString(),
+      pomoState,selEnergy,scState,habitData,weekPomos,goals,calNotes,rating,activeTab,
+      tasks:collectTasks(),fields:collectFields(),weekDays:collectWkDays(),msc:collectMSC()};
+    try{localStorage.setItem(SK,JSON.stringify(data));flashSave();}catch(e){}
+  },300);
+}
+
+function saveF(){saveState();}
+
+function flashSave(){const el=document.getElementById('save-bdg');el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1800);}
+function showToast(msg){document.getElementById('toast-txt').textContent=msg;const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400);}
+
+function collectTasks(){
+  const r={};
+  ['q1','q2','q3','q4'].forEach(qid=>{
+    r[qid]=[];
+    document.getElementById(qid).querySelectorAll('.task-item').forEach(item=>{
+      const ta=item.querySelector('.task-text');const cb=item.querySelector('.task-cb');
+      r[qid].push({text:ta?ta.value:'',done:cb?cb.classList.contains('ck'):false});
+    });
+  });
+  return r;
+}
+
+function collectFields(){
+  const f={};
+  ['gr0','gr1','gr2','daily-note','daily-sum','wk-from','wk-to','wk-goal','wk-highlight','m-learn','rv0','rv1','rv2','rv3','rv4','rv5'].forEach(id=>{
+    const el=document.getElementById(id);if(el)f[id]=el.value||'';
+  });
+  const q=document.getElementById('daily-quote');if(q)f['daily-quote']=q.textContent;
+  return f;
+}
+
+function collectWkDays(){
+  const days=[];
+  document.getElementById('wk-days').querySelectorAll('.wd').forEach(day=>{
+    const de=day.querySelector('.wd-date');const fe=day.querySelector('.wd-focus');
+    const tasks=[];
+    day.querySelectorAll('.wt-item').forEach(item=>{
+      const inp=item.querySelector('.li');const cb=item.querySelector('.mini-cb');
+      tasks.push({text:inp?inp.value:'',done:cb?cb.classList.contains('ck'):false});
+    });
+    days.push({date:de?de.textContent:'',focus:fe?fe.value:'',tasks});
+  });
+  return days;
+}
+
+function collectMSC(){
+  const r=[];
+  document.getElementById('msc').querySelectorAll('.msc-dot').forEach(el=>r.push(el.classList.contains('done')));
+  return r;
+}
+
+function restoreState(){
+  const d=getState();if(!d)return;
+  if(d.pomoState)pomoState=d.pomoState;
+  if(d.selEnergy!==undefined)selEnergy=d.selEnergy;
+  if(d.scState)scState=d.scState;
+  if(d.habitData)habitData=d.habitData;
+  if(d.weekPomos)weekPomos=d.weekPomos;
+  if(d.goals)goals=d.goals;
+  if(d.calNotes)calNotes=d.calNotes;
+  if(d.rating!==undefined)rating=d.rating;
+  if(d.activeTab)activeTab=d.activeTab;
+  if(d.fields){
+    Object.entries(d.fields).forEach(([id,val])=>{
+      if(id==='daily-quote'){const el=document.getElementById(id);if(el)el.textContent=val;}
+      else{const el=document.getElementById(id);if(el)el.value=val;}
+    });
+  }
+  if(d.tasks){Object.entries(d.tasks).forEach(([qid,items])=>items.forEach(it=>addTask(qid,it.text,it.done,true)));}
+}
+
+function restoreWkDays(d){
+  if(!d||!d.weekDays)return;
+  const des=document.getElementById('wk-days').querySelectorAll('.wd');
+  d.weekDays.forEach((dd,i)=>{
+    if(!des[i])return;
+    const de=des[i].querySelector('.wd-date');const fe=des[i].querySelector('.wd-focus');
+    if(de&&dd.date)de.textContent=dd.date;
+    if(fe&&dd.focus)fe.value=dd.focus;
+    const tItems=des[i].querySelectorAll('.wt-item');
+    (dd.tasks||[]).forEach((t,ti)=>{
+      if(!tItems[ti])return;
+      const inp=tItems[ti].querySelector('.li');const cb=tItems[ti].querySelector('.mini-cb');
+      if(inp)inp.value=t.text;if(cb&&t.done)cb.classList.add('ck');
+    });
+  });
+}
+
+function restoreMSC(d){
+  if(!d||!d.msc)return;
+  const dots=document.getElementById('msc').querySelectorAll('.msc-dot');
+  d.msc.forEach((done,i)=>{if(dots[i]&&done)dots[i].classList.add('done');});
+}
+
+function switchTab(t){
+  activeTab=t;
+  document.querySelectorAll('.tab').forEach((el,i)=>el.classList.toggle('active',['daily','weekly','monthly','review'][i]===t));
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  document.getElementById('pg-'+t).classList.add('active');
+  saveState();
+}
+
+function addTask(cid,text,done,silent){
+  const div=document.createElement('div');div.className='task-item';
+  div.innerHTML=`<div class="${done?'task-cb ck':'task-cb'}" onclick="toggleTask(this)" tabindex="0" role="checkbox" aria-checked="${!!done}">${done?'<i class="ti ti-check" aria-hidden="true"></i>':''}</div><textarea class="${done?'task-text done':'task-text'}" placeholder="Tên công việc…" rows="1" oninput="this.style.height='';this.style.height=this.scrollHeight+'px';saveF()">${text||''}</textarea><button class="task-del" onclick="delTask(this)" aria-label="Xóa"><i class="ti ti-x" aria-hidden="true"></i></button>`;
+  document.getElementById(cid).appendChild(div);
+  const ta=div.querySelector('textarea');ta.style.height='';ta.style.height=ta.scrollHeight+'px';
+  if(!silent){ta.focus();saveState();}
+}
+
+function toggleTask(el){
+  el.classList.toggle('ck');const ck=el.classList.contains('ck');
+  el.setAttribute('aria-checked',ck);el.innerHTML=ck?'<i class="ti ti-check" aria-hidden="true"></i>':'';
+  const ta=el.nextElementSibling;if(ta)ta.classList.toggle('done',ck);saveState();
+}
+
+function delTask(btn){
+  const item=btn.closest('.task-item');
+  item.style.transition='all .18s';item.style.opacity='0';item.style.transform='translateX(-10px)';
+  setTimeout(()=>{item.remove();saveState();},180);
+}
+
+function buildPomos(){
+  const c=document.getElementById('pomo-dots');c.innerHTML='';
+  pomoState.forEach((s,i)=>{
+    const d=document.createElement('div');
+    d.className='pomo-dot'+(s===1?' done':s===2?' rest':'');
+    d.textContent=i+1;d.title=`Phiên ${i+1}`;
+    d.setAttribute('role','button');d.setAttribute('tabindex','0');
+    d.onclick=()=>{pomoState[i]=(pomoState[i]+1)%3;buildPomos();saveState();};
+    c.appendChild(d);
+  });
+  const done=pomoState.filter(s=>s===1).length;
+  document.getElementById('pomo-stat').innerHTML=`<strong>${done}</strong>/10 phiên · <strong>${done*25}</strong> phút tập trung`;
+}
+
+function resetPomos(){pomoState=Array(10).fill(0);buildPomos();saveState();}
+
+function buildSC(){
+  const g=document.getElementById('sc-grid');g.innerHTML='';
+  SC_ITEMS.forEach((item,i)=>{
+    const d=document.createElement('div');d.className='sc-item'+(scState[i]?' done':'');
+    d.setAttribute('role','checkbox');d.setAttribute('tabindex','0');d.setAttribute('aria-checked',scState[i]);
+    d.innerHTML=`<i class="sc-icon ti ${item.icon}" aria-hidden="true"></i><div class="sc-name">${item.name}</div>`;
+    d.onclick=()=>{scState[i]=!scState[i];buildSC();saveState();};
+    g.appendChild(d);
+  });
+}
+
+function setEnergy(i){
+  selEnergy=i;
+  document.querySelectorAll('.ebtn').forEach((b,j)=>b.classList.toggle('sel',j===i));
+  saveState();
+}
+
+function buildHabits(){
+  const hdr=document.getElementById('habit-days-hdr');
+  if(hdr)hdr.innerHTML=WSHORT.map(d=>`<span>${d}</span>`).join('');
+  const g=document.getElementById('habit-grid');g.innerHTML='';
+  habitData.forEach((h,hi)=>{
+    const row=document.createElement('div');row.className='habit-row';
+    let dots='';
+    WDAYS.forEach((_,di)=>{
+      const s=h.days[di];
+      dots+=`<div class="habit-day${s?' done':''}" onclick="toggleHabit(${hi},${di})" title="${WDAYS[di]}" role="checkbox" aria-checked="${!!s}" tabindex="0">${s?'<i class="ti ti-check" style="font-size:8px" aria-hidden="true"></i>':''}</div>`;
+    });
+    row.innerHTML=`<div class="habit-name">${h.name}</div><div class="habit-dots">${dots}</div><button class="habit-del" onclick="delHabit(${hi})" aria-label="Xóa"><i class="ti ti-x" aria-hidden="true"></i></button>`;
+    g.appendChild(row);
+  });
+}
+
+function toggleHabit(hi,di){habitData[hi].days[di]=habitData[hi].days[di]?0:1;buildHabits();saveState();}
+function addHabit(){const name=prompt('Tên thói quen mới:');if(name&&name.trim()){habitData.push({name:name.trim(),days:Array(7).fill(0)});buildHabits();saveState();}}
+function delHabit(i){if(confirm('Xóa thói quen này?')){habitData.splice(i,1);buildHabits();saveState();}}
+
+function buildWkDays(){
+  const g=document.getElementById('wk-days');if(!g)return;g.innerHTML='';
+  WDAYS.forEach((day)=>{
+    const d=document.createElement('div');d.className='wd';
+    d.innerHTML=`<div class="wd-hdr"><div class="wd-name">${day}</div><div class="wd-date" contenteditable="true" oninput="saveF()">__/__</div></div><div class="wd-body"><input class="wd-focus li" placeholder="Mục tiêu chính ngày này…" oninput="saveF()"><div class="wt-list">${[1,2,3].map(n=>`<div class="wt-item" style="display:flex;align-items:center;gap:6px;font-size:12px;margin-bottom:3px"><div class="mini-cb" onclick="this.classList.toggle('ck');saveF()" tabindex="0" role="checkbox"></div><input class="li" placeholder="Việc cần làm ${n}…" style="font-size:12px" oninput="saveF()"></div>`).join('')}</div></div>`;
+    g.appendChild(d);
+  });
+}
+
+function buildWkPomoChart(){
+  const c=document.getElementById('wk-pomo-chart');const inp=document.getElementById('wk-pomo-inp');
+  if(!c)return;c.innerHTML='';inp.innerHTML='';
+  const colors=['#EAF3DE','#C5E09A','#9FCC5A','#6EA340','#4A7C2A','#2D5016','#1e3a0a'];
+  WDAYS.forEach((day,i)=>{
+    const col=document.createElement('div');col.style.cssText='display:flex;flex-direction:column;align-items:center;gap:2px;';
+    const h=Math.max(6,Math.round((weekPomos[i]/10)*70));
+    const bar=document.createElement('div');
+    bar.style.cssText=`width:100%;height:${h}px;background:${weekPomos[i]>0?colors[Math.min(weekPomos[i]-1,6)]:'var(--bd)'};border-radius:4px 4px 0 0;transition:height .3s`;
+    const label=document.createElement('div');label.style.cssText='font-size:9px;color:var(--ink4);text-align:center;font-weight:600';label.textContent=WSHORT[i];
+    const val=document.createElement('div');val.style.cssText='font-size:11px;font-weight:600;color:var(--sgl);text-align:center;min-height:16px';val.textContent=weekPomos[i]||'';
+    col.appendChild(val);col.appendChild(bar);col.appendChild(label);c.appendChild(col);
+    const input=document.createElement('input');
+    input.type='number';input.min=0;input.max=10;input.value=weekPomos[i]||'';
+    input.style.cssText='width:100%;font-size:10px;text-align:center;border:none;border-top:1px solid var(--bd);outline:none;background:transparent;font-family:inherit;padding:2px 0;color:var(--ink2)';
+    input.placeholder='0';
+    input.oninput=function(){weekPomos[i]=parseInt(this.value)||0;buildWkPomoChart();saveState();};
+    inp.appendChild(input);
+  });
+}
+
+function buildMonthGoals(){
+  const g=document.getElementById('month-goals');if(!g)return;g.innerHTML='';
+  const labels=[{cat:'Công việc / Sự nghiệp',icon:'ti-briefcase'},{cat:'Sức khỏe / Thói quen',icon:'ti-heart-rate-monitor'},{cat:'Học hỏi / Phát triển',icon:'ti-school'}];
+  goals.forEach((goal,i)=>{
+    const d=document.createElement('div');d.className='goal-item';
+    d.innerHTML=`<div class="goal-hdr"><div class="goal-num">${i+1}</div><div style="flex:1"><div class="goal-label"><i class="ti ${labels[i].icon}" style="font-size:11px;margin-right:2px" aria-hidden="true"></i>${labels[i].cat}</div><input class="goal-input" placeholder="Mục tiêu của tôi là…" value="${goal.text}"></div></div><div class="prog-bar" id="pb-${i}" onclick="clickProgress(event,${i})" role="slider" aria-valuenow="${goal.progress}" aria-valuemin="0" aria-valuemax="100"><div class="prog-fill" id="pf-${i}" style="width:${goal.progress}%"></div></div><div class="prog-row"><span class="prog-pct" id="pl-${i}">${goal.progress}%</span><span class="prog-hint">Nhấn vào thanh để cập nhật</span></div>`;
+    g.appendChild(d);
+    d.querySelector('.goal-input').oninput=function(){goals[i].text=this.value;saveState();};
+  });
+}
+
+function clickProgress(e,i){
+  const bar=document.getElementById('pb-'+i);const rect=bar.getBoundingClientRect();
+  const pct=Math.round(((e.clientX-rect.left)/rect.width)*100);
+  goals[i].progress=Math.max(0,Math.min(100,pct));
+  document.getElementById('pf-'+i).style.width=goals[i].progress+'%';
+  document.getElementById('pl-'+i).textContent=goals[i].progress+'%';
+  saveState();
+}
+
+function buildMonthCal(){
+  const c=document.getElementById('month-cal');if(!c)return;c.innerHTML='';
+  ['T2','T3','T4','T5','T6','T7','CN'].forEach(d=>{const h=document.createElement('div');h.className='cal-h';h.textContent=d;c.appendChild(h);});
+  const today=new Date();const month=today.getMonth();const year=today.getFullYear();
+  const first=new Date(year,month,1);let startDay=(first.getDay()+6)%7;
+  const dim=new Date(year,month+1,0).getDate();
+  for(let i=0;i<startDay;i++){const e=document.createElement('div');e.className='cal-d faded';c.appendChild(e);}
+  for(let d=1;d<=dim;d++){
+    const e=document.createElement('div');
+    e.className='cal-d'+(d===today.getDate()?' today':'');
+    if(calNotes[d])e.classList.add('has-note');
+    e.textContent=d;e.onclick=()=>selectCalDay(d,e);c.appendChild(e);
+  }
+}
+
+function selectCalDay(d,el){
+  document.querySelectorAll('.cal-d').forEach(x=>x.classList.remove('sel'));
+  selCalDay=d;if(!el.classList.contains('today'))el.classList.add('sel');
+  document.getElementById('cal-note-label').textContent='Ghi chú ngày '+d;
+  const inp=document.getElementById('cal-note-inp');inp.value=calNotes[d]||'';
+  inp.oninput=function(){calNotes[d]=this.value;buildMonthCal();saveState();};
+  document.getElementById('cal-note-area').style.display='block';inp.focus();
+}
+
+function buildMSC(){
+  const g=document.getElementById('msc');if(!g)return;g.innerHTML='';
+  const table=document.createElement('table');table.className='sc-table';
+  table.innerHTML='<thead><tr><th style="text-align:left;padding-left:4px">Hoạt động</th><th>Tuần 1</th><th>Tuần 2</th><th>Tuần 3</th><th>Tuần 4</th></tr></thead>';
+  const tbody=document.createElement('tbody');
+  SC_ITEMS.forEach(item=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td><div class="sc-row-label"><i class="ti ${item.icon}" aria-hidden="true"></i>${item.name}</div></td>`+
+      Array(4).fill(0).map(()=>`<td><div class="msc-dot" onclick="this.classList.toggle('done');saveF()" tabindex="0" role="checkbox"></div></td>`).join('');
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);g.appendChild(table);
+}
+
+function buildRatingStars(){
+  const c=document.getElementById('rating-stars');if(!c)return;c.innerHTML='';
+  for(let i=1;i<=5;i++){
+    const s=document.createElement('span');s.className='star'+(i<=rating?' lit':'');
+    s.textContent='★';s.setAttribute('role','button');s.setAttribute('tabindex','0');s.setAttribute('aria-label',i+' sao');
+    s.onclick=()=>{
+      rating=i;buildRatingStars();
+      const texts=['','Cần cải thiện nhiều','Đã cố gắng','Khá ổn','Tốt lắm!','Xuất sắc! 🎉'];
+      document.getElementById('rating-text').textContent=texts[i];saveState();
+    };
+    c.appendChild(s);
+  }
+}
+
+function initDailyDate(){
+  const now=new Date();
+  const df=document.getElementById('d-date');const dd=document.getElementById('d-day');const dw=document.getElementById('d-week');
+  if(df&&!df.value)df.value=`${now.getDate().toString().padStart(2,'0')}/${(now.getMonth()+1).toString().padStart(2,'0')}/${now.getFullYear()}`;
+  if(dd&&!dd.value)dd.value=['Chủ Nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'][now.getDay()];
+  const start=new Date(now.getFullYear(),0,1);const wk=Math.ceil(((now-start)/86400000+start.getDay()+1)/7);
+  if(dw&&!dw.value)dw.value='W'+wk;
+  const mm=document.getElementById('m-month');const my=document.getElementById('m-year');
+  if(mm&&!mm.value)mm.value=['Tháng 1','Tháng 2','Tháng 3','Tháng 4','Tháng 5','Tháng 6','Tháng 7','Tháng 8','Tháng 9','Tháng 10','Tháng 11','Tháng 12'][now.getMonth()];
+  if(my&&!my.value)my.value=now.getFullYear();
+}
+
+function exportData(){
+  saveState();
+  setTimeout(()=>{
+    const data=localStorage.getItem(SK);
+    if(!data){showToast('Chưa có dữ liệu');return;}
+    const blob=new Blob([data],{type:'application/json'});const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');const now=new Date();
+    a.href=url;a.download=`sotay_backup_${now.getFullYear()}${(now.getMonth()+1).toString().padStart(2,'0')}${now.getDate().toString().padStart(2,'0')}.json`;
+    a.click();URL.revokeObjectURL(url);showToast('Đã xuất dữ liệu!');
+  },300);
+}
+
+function importData(event){
+  const file=event.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=function(e){
+    try{const data=JSON.parse(e.target.result);localStorage.setItem(SK,JSON.stringify(data));showToast('Đã nhập! Đang tải lại…');setTimeout(()=>location.reload(),1000);}
+    catch(err){showToast('Lỗi: File không hợp lệ');}
+  };
+  reader.readAsText(file);event.target.value='';
+}
+
+function clearAll(){localStorage.removeItem(SK);showToast('Đã xóa! Đang tải lại…');setTimeout(()=>location.reload(),1000);}
+
+function init(){
+  restoreState();
+  buildPomos();buildSC();buildHabits();buildWkDays();buildWkPomoChart();
+  buildMonthGoals();buildMonthCal();buildMSC();buildRatingStars();initDailyDate();
+  const d=getState();
+  if(d){
+    restoreWkDays(d);restoreMSC(d);
+    if(selEnergy>=0)setEnergy(selEnergy);
+    if(d.rating){const texts=['','Cần cải thiện nhiều','Đã cố gắng','Khá ổn','Tốt lắm!','Xuất sắc! 🎉'];document.getElementById('rating-text').textContent=texts[d.rating]||'Nhấn sao để đánh giá';}
+    if(d.activeTab&&d.activeTab!=='daily')switchTab(d.activeTab);
+  }
+}
+
+init();
+
+window.addEventListener('beforeunload',()=>{
+  clearTimeout(stmr);
+  try{localStorage.setItem(SK,JSON.stringify({version:3,savedAt:new Date().toISOString(),
+    pomoState,selEnergy,scState,habitData,weekPomos,goals,calNotes,rating,activeTab,
+    tasks:collectTasks(),fields:collectFields(),weekDays:collectWkDays(),msc:collectMSC()}));}
+  catch(e){}
+});
+</script>
